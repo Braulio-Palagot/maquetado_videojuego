@@ -1,0 +1,87 @@
+<div class="map-background">
+  <!-- set random positions for circles -->
+  <div class="cloud pos-1"></div>
+  <div class="cloud pos-2"></div>
+
+  <div class="cloud pos-3"></div>
+  <div class="cloud pos-4"></div>
+</div>
+
+<div class="map-layout">
+  <div class="header">
+    <h2>Mapa de aventura</h2>
+
+    <button matButton="filled">Ver Progreso</button>
+  </div>
+
+  @if (scenario) {
+    <div class="level-selector-card">
+      <div class="level-selector-header">
+        <span>
+          <mat-icon>{{ scenario.icon }}</mat-icon>
+          {{ scenario.name }}
+        </span>
+
+        <button matIconButton>
+          <mat-icon (click)="selectScenario(null)">close</mat-icon>
+        </button>
+      </div>
+
+      <div class="levels-list">
+        @for (level of scenario.levels; track level.id) {
+          <div class="level-item">
+            <div class="level-item-header">
+              <div class="level-info">
+                <span class="level-category">{{ level.category }}</span>
+                <span class="level-name">{{ level.name }}</span>
+              </div>
+
+              <div class="level-actions">
+                <button matButton="filled"
+                        (click)="playGame(level.id)">
+                  Jugar
+                </button>
+              </div>
+            </div>
+
+            <div class="level-item-description">
+              @for (word of level.words; track word) {
+                <span class="word-item">{{ word }}</span>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  <div class="house selector"
+       (click)="selectScenario(1)">
+    <mat-icon>house</mat-icon>
+    <span>Casa</span>
+  </div>
+
+  <div class="school selector"
+       (click)="selectScenario(2)">
+    <mat-icon>school</mat-icon>
+    <span>Escuela</span>
+  </div>
+
+  <div class="zoo selector"
+       (click)="selectScenario(3)">
+    <mat-icon>pets</mat-icon>
+    <span>Zoológico</span>
+  </div>
+
+  <div class="hospital selector"
+       (click)="selectScenario(4)">
+    <mat-icon>medical_services</mat-icon>
+    <span>Hospital</span>
+  </div>
+
+  <div class="park selector"
+       (click)="selectScenario(5)">
+    <mat-icon>attractions</mat-icon>
+    <span>Parque</span>
+  </div>
+</div>

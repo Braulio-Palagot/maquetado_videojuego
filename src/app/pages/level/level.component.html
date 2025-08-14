@@ -1,0 +1,77 @@
+<div class="level-layout">
+  <div class="level-header">
+    <button matIconButton routerLink="/map">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+
+    <h2>Nivel {{ level.name }}</h2>
+  </div>
+
+  <div class="level-content">
+    <div class="level-progress">
+      <div class="progress-bar" [style.width.%]="level.progress">
+      </div>
+      <p>{{ level.progress }}% completado</p>
+    </div>
+
+    <div class="level-card">
+      @if (level.progress < 100) {
+        @if (level.type === 'puzzle' && currentWord) {
+          <div class="indication">
+            <p class="level-indication">{{ level.indication }}</p>
+            <p class="level-puzzle"
+               [innerHTML]="currentWord.puzzle">
+            </p>
+          </div>
+
+          <div class="image-container">
+            @if (showWord) {
+              <img [src]="currentWord.image" alt="Puzzle Image" class="puzzle-image">
+
+              <div class="word-container">
+                <p class="word">{{ currentWord.word }}</p>
+              </div>
+
+              <div class="separate-word">
+                <p class="separate-word">{{ separateSyllables(currentWord.separateWord) }}</p>
+              </div>
+            } @else {
+              <img ngSrc="/placeholder.jpg" alt="Puzzle Image" class="puzzle-image" height="754" width="507">
+            }
+          </div>
+        } @else if (level.type === 'completar-frase') {
+          <div class="indication">
+            <p class="level-indication">{{ level.indication }}</p>
+            <p class="level-sentence">
+              {{ currentWord?.sentence ? currentWord?.sentence : 'Frase no disponible' }}
+            </p>
+          </div>
+
+          <div class="image-container">
+            <img [src]="currentWord?.image ? currentWord?.image : 'assets/images/placeholder.png'" alt="Sentence Image"
+                 class="sentence-image">
+          </div>
+        }
+
+        <div class="card-actions">
+          <button matMiniFab (click)="nextWord()">
+            <mat-icon>mic</mat-icon>
+          </button>
+
+          @if (level.type === 'puzzle') {
+            <button matMiniFab (click)="showWord = !showWord">
+              <mat-icon>{{ showWord ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+          }
+        </div>
+      } @else {
+        <div class="level-completed">
+          <p>¡Nivel completado!</p>
+          <button matButton routerLink="/map">
+            Ir al mapa
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+</div>

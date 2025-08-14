@@ -1,0 +1,74 @@
+<div class="login-background">
+  <!-- set random positions for circles -->
+  <div class="circle yellow small pos-8"></div>
+  <div class="circle blue medium pos-2"></div>
+  <div class="circle red large pos-3"></div>
+  <div class="circle yellow medium pos-4"></div>
+  <div class="circle blue small pos-5"></div>
+  <div class="circle red medium pos-6"></div>
+  <div class="circle yellow large pos-7"></div>
+  <div class="circle blue large pos-1"></div>
+  <div class="circle red small pos-9"></div>
+</div>
+
+<div class="login-layout">
+  <div class="header">
+    <h1>¡Selecciona tu personaje!</h1>
+  </div>
+
+  <div class="content">
+    <div class="login-card">
+      <div class="character-selector">
+        <button matMiniFab [class.girl]="character.type === 'Niña'" [class.boy]="character.type === 'Niño'"
+                (click)="changeCharacter()">
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+
+        <div class="character-image">
+          <div class="image" [class.girl]="character.type === 'Niña'" [class.boy]="character.type === 'Niño'">
+            <mat-icon>person</mat-icon>
+          </div>
+
+          <span class="character-name" [class.girl]="character.type === 'Niña'" [class.boy]="character.type === 'Niño'">
+            {{ character.type }}
+          </span>
+        </div>
+
+        <button matMiniFab [class.girl]="character.type === 'Niña'" [class.boy]="character.type === 'Niño'"
+                (click)="changeCharacter()">
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+      </div>
+
+      <div class="form-container">
+        <mat-form-field appearance="outline">
+          <mat-icon matIconPrefix>person</mat-icon>
+          <mat-label>¿Cómo te llamas?</mat-label>
+          <input matInput placeholder="Escribe tu nombre" type="text" required [(ngModel)]="character.name">
+          @if (!character.name) {
+            <mat-error>El nombre es obligatorio</mat-error>
+          }
+        </mat-form-field>
+
+        <div class="character-description">
+          <p class="description-title">
+            Sobre este personaje
+          </p>
+
+          <p class="description-text">
+            {{ character.description }}
+          </p>
+        </div>
+      </div>
+
+      <div class="actions-container">
+        <button matButton="filled"
+                [disabled]="!character.name"
+                (click)="startAdventure()">
+          ¡Comenzar aventura!
+          <mat-icon>play_arrow</mat-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

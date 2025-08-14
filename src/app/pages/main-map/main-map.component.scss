@@ -1,0 +1,272 @@
+.map-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  height: 100vh;
+  width: 100vw;
+
+  .selector {
+    position: absolute;
+
+    width: 5rem;
+    height: 5rem;
+
+    border-radius: 50%;
+    background: rgba(#da8080, 0.8);
+
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    transition: transform 0.3s ease-in-out;
+
+    &:hover {
+      transform: scale(1.1);
+    }
+
+    mat-icon {
+      transform: scale(1.8);
+    }
+
+    span {
+      position: absolute;
+      bottom: -1rem;
+
+      padding: 2px 8px;
+      border-radius: 12px;
+
+      background-color: #f5f5f5;
+    }
+
+    &.house {
+      top: 40%;
+      left: 10%;
+    }
+
+    &.school {
+      top: 50%;
+      left: 40%;
+    }
+
+    &.park {
+      top: 45%;
+      left: 75%;
+    }
+
+    &.hospital {
+      top: 75%;
+      left: 60%;
+    }
+
+    &.zoo {
+      top: 80%;
+      left: 20%;
+    }
+  }
+
+  .header {
+    width: 100vw;
+    height: 5rem;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+
+    background-color: rgba(#ffffff, 0.8);
+    backdrop-filter: blur(5px);
+  }
+
+  .level-selector-card {
+    position: absolute;
+    top: calc(50% + 2.5rem);
+    transform: translateY(-50%);
+
+    width: 35vw;
+    height: 70%;
+
+    background-color: #f5f5f5;
+
+    z-index: 1000;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+
+    overflow-y: hidden;
+
+    .level-selector-header {
+      width: 100%;
+      max-width:  35vw;
+      height: 4rem;
+
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+
+      span {
+        margin-left: 1rem;
+
+        font-size: 1.5rem;
+        font-weight: bold;
+      }
+
+      button {
+        margin-right: 0.5rem;
+      }
+
+      span {
+        display: flex;
+        align-items: center;
+
+        gap: 1rem;
+      }
+
+      background-color: #e0e0e0;
+
+      h3 {
+        color: #333;
+        font-size: 1.2rem;
+      }
+    }
+
+    .levels-list {
+      width: 100%;
+      height: calc(100% - 4rem);
+      overflow: scroll;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+
+      padding: 1.5rem 0;
+
+      .level-item {
+        position: relative;
+        width: 90%;
+        height: 10rem;
+        min-height: 10rem;
+
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+
+        background-color: #f5f5f5;
+        border-radius: 0.5rem;
+        margin-bottom: 0.5rem;
+        border: 2px solid #ccc;
+
+        padding: 0 0 1rem 0;
+
+        cursor: pointer;
+        transition: background-color 0.2s ease-in-out;
+        overflow: hidden;
+
+        &:hover {
+          background-color: #eeeeee;
+        }
+
+        .level-item-header {
+          width: 100%;
+          height: 48%;
+
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+
+          background-color: #e3e3e3;
+
+          padding: 0 1rem;
+
+          .level-info {
+            display: flex;
+            flex-direction: column;
+
+            .level-category {
+              font-size: 1.2rem;
+              font-weight: bold;
+            }
+
+            .level-name {
+              font-size: 0.9rem;
+              color: #666;
+            }
+          }
+        }
+
+        .level-item-description {
+          display: flex;
+          flex-direction: row;
+          gap: 0.8rem;
+          align-items: flex-start;
+          padding: 1rem;
+
+          width: 100%;
+          max-width: 100%;
+          overflow: scroll;
+
+          .word-item {
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.8rem;
+
+            background-color: #d1e7dd;
+            color: #0f5132;
+          }
+        }
+      }
+    }
+  }
+}
+
+.map-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+
+  // Background gradiente vertical de azul cielo a verde pasto
+  background: linear-gradient(
+    to bottom,
+    #87ceeb,
+    #98fb98
+  );
+
+  .cloud {
+    height: 3.5rem;
+    width: 10rem;
+    position: absolute;
+    border-radius: 2.5rem;
+    z-index: 0;
+    background: rgba(#ffffff, 0.6);
+
+    &.pos-1 {
+      top: 20%;
+      left: 10%;
+      transform: translateX(-50%) translateY(-50%);
+    }
+    &.pos-2 {
+      top: 23%;
+      left: 12%;
+      transform: translateX(-50%) translateY(-50%);
+    }
+
+    &.pos-3 {
+      top: 25%;
+      right: 15%;
+      transform: translateX(-50%) translateY(-50%);
+    }
+    &.pos-4 {
+      top: 28%;
+      right: 12%;
+      transform: translateX(-50%) translateY(-50%);
+    }
+  }
+}
