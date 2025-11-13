@@ -1,0 +1,92 @@
+<div class="login-background">
+  <!-- set random positions for circles -->
+  <div class="circle yellow small pos-8"></div>
+  <div class="circle blue medium pos-2"></div>
+  <div class="circle red large pos-3"></div>
+  <div class="circle yellow medium pos-4"></div>
+  <div class="circle blue small pos-5"></div>
+  <div class="circle red medium pos-6"></div>
+  <div class="circle yellow large pos-7"></div>
+  <div class="circle blue large pos-1"></div>
+  <div class="circle red small pos-9"></div>
+</div>
+
+<div class="progress-layout">
+  <div class="progress-header">
+    <button matIconButton routerLink="/map">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h2>Mi Progreso</h2>
+  </div>
+
+  <div class="progress-content">
+    <mat-tab-group>
+      <mat-tab label="Progreso">
+        <div class="tab-content">
+          <div class="overall-progress">
+            <h3>Progreso General</h3>
+            <div class="progress-circle">
+              <span>{{ getOverallProgress() }}%</span>
+            </div>
+          </div>
+
+          <div class="levels-progress">
+            @for (level of levels; track level.id) {
+              <div class="level-progress-item" [class.completed]="level.completed">
+                <div class="level-info">
+                  <mat-icon>{{ getScenarioIcon(level.scenario) }}</mat-icon>
+                  <div class="level-details">
+                    <span class="level-name">{{ level.name }}</span>
+                    <span class="level-category">{{ level.category }}</span>
+                    <span class="level-scenario">{{ level.scenario }}</span>
+                  </div>
+                </div>
+
+                <div class="level-progress-bar">
+                  <div class="progress-fill" [style.width.%]="level.progress"></div>
+                  <span class="progress-text">{{ level.progress }}%</span>
+                </div>
+
+                @if (level.completed) {
+                  <mat-icon class="completed-icon">check_circle</mat-icon>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      </mat-tab>
+
+      <mat-tab>
+        <ng-template mat-tab-label>
+          <span matBadge="{{ getUnlockedAchievements() }}" matBadgeColor="primary">Logros</span>
+        </ng-template>
+        <div class="tab-content">
+          <div class="achievements-header">
+            <h3>Logros Desbloqueados</h3>
+            <p>{{ getUnlockedAchievements() }} de {{ achievements.length }}</p>
+          </div>
+
+          <div class="achievements-grid">
+            @for (achievement of achievements; track achievement.id) {
+              <div class="achievement-card" [class.unlocked]="achievement.unlocked">
+                <div class="achievement-icon">
+                  <mat-icon>{{ achievement.icon }}</mat-icon>
+                </div>
+                <div class="achievement-info">
+                  <h4>{{ achievement.title }}</h4>
+                  <p>{{ achievement.description }}</p>
+                  <span class="achievement-category">{{ achievement.category }}</span>
+                </div>
+                @if (achievement.unlocked) {
+                  <mat-icon class="unlock-icon">lock_open</mat-icon>
+                } @else {
+                  <mat-icon class="lock-icon">lock</mat-icon>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
+</div>

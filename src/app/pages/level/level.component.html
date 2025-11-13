@@ -15,6 +15,13 @@
     </div>
 
     <div class="level-card">
+      @if (showReplayButton && (showCorrectFeedback || (showWord && !showCorrectFeedback && !showErrorFeedback))) {
+        <button matMiniFab class="replay-button" (click)="replayWord()">
+          <mat-icon>volume_up</mat-icon>
+        </button>
+      } @else if ((showCorrectFeedback || (showWord && !showCorrectFeedback && !showErrorFeedback)) && !showReplayButton) {
+        <div class="card-playing-text">Reproduciendo palabra...</div>
+      }
       @if (level.progress < 100) {
         @if (level.type === 'puzzle' && currentWord) {
           <div class="indication">
@@ -24,22 +31,22 @@
             </p>
           </div>
 
-          <div class="image-container">
-            @if (showWord) {
-              <img [src]="currentWord.image" alt="Puzzle Image" class="puzzle-image">
-
-              <div class="word-container">
-                <p class="word">{{ currentWord.word }}</p>
+          <div class="options-container">
+            @for (option of currentOptions; track option.id) {
+              <div class="option-card" (click)="selectOption(option)"
+                   [class.selected]="selectedOption?.id === option.id"
+                   [class.correct-answer]="showWord && option.id === currentWord?.id">
+                <img [src]="option.image" alt="Option Image" class="option-image">
+                <div class="word-container">
+                  <p class="word">{{ option.word }}</p>
+                </div>
+                <div class="separate-word">
+                  <p class="separate-word">{{ separateSyllables(option.separateWord) }}</p>
+                </div>
               </div>
-
-              <div class="separate-word">
-                <p class="separate-word">{{ separateSyllables(currentWord.separateWord) }}</p>
-              </div>
-            } @else {
-              <img ngSrc="/placeholder.jpg" alt="Puzzle Image" class="puzzle-image" height="754" width="507">
             }
           </div>
-        } @else if (level.type === 'completar-frase') {
+        } @else if (level.type === 'completar-frase' && currentWord) {
           <div class="indication">
             <p class="level-indication">{{ level.indication }}</p>
             <p class="level-sentence">
@@ -54,16 +61,50 @@
         }
 
         <div class="card-actions">
-          <button matMiniFab (click)="nextWord()">
-            <mat-icon>mic</mat-icon>
-          </button>
+          <div class="mic-container">
+            <button matMiniFab (click)="isRecording ? stopRecording() : startRecording()"
+                    [class.highlight-mic]="showCorrectFeedback"
+                    [class.recording]="isRecording"
+                    [disabled]="!showCorrectFeedback && !showWord || showPlayingText"
+                    [title]="isRecording ? 'Grabando audio...' : 'Presiona para grabar'">
+              <mat-icon>{{ isRecording ? 'stop' : 'mic' }}</mat-icon>
+            </button>
+            @if (isRecording) {
+              <div class="recording-text">Grabando...</div>
+            }
+          </div>
 
           @if (level.type === 'puzzle') {
-            <button matMiniFab (click)="showWord = !showWord">
+            <button matMiniFab (click)="toggleWordVisibility()">
               <mat-icon>{{ showWord ? 'visibility_off' : 'visibility' }}</mat-icon>
             </button>
           }
+
+          <button matMiniFab (click)="nextWord()" [disabled]="isRecording || !hasRecorded">
+            <mat-icon>arrow_forward</mat-icon>
+          </button>
         </div>
+
+        @if (showCorrectFeedback) {
+          <div class="feedback-message correct">
+            <p>¡Correcto! Ahora repite la palabra</p>
+            <mat-icon>keyboard_voice</mat-icon>
+          </div>
+        }
+
+        @if (showErrorFeedback) {
+          <div class="feedback-message error">
+            <p>Intenta de nuevo</p>
+            <mat-icon>refresh</mat-icon>
+          </div>
+        }
+
+        @if (showWord && !showCorrectFeedback && !showErrorFeedback) {
+          <div class="feedback-message hint">
+            <p>Ahora repite la palabra</p>
+            <mat-icon>keyboard_voice</mat-icon>
+          </div>
+        }
       } @else {
         <div class="level-completed">
           <p>¡Nivel completado!</p>

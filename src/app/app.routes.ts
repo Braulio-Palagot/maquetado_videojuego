@@ -19,6 +19,10 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/level/level.component').then(m => m.LevelComponent)
   },
   {
+    path: 'progress',
+    loadComponent: () => import('./pages/progress/progress.component').then(m => m.ProgressComponent)
+  },
+  {
     path: '**',
     redirectTo: 'login',
     pathMatch: 'full'

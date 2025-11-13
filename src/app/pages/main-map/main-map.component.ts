@@ -1,7 +1,7 @@
 import {Component, OnInit} from '@angular/core';
 import {MatIcon} from '@angular/material/icon';
 import {MatButton, MatIconButton} from '@angular/material/button';
-import {Router} from '@angular/router';
+import {Router, RouterLink} from '@angular/router';
 
 interface Scenario {
   id: number;
@@ -23,13 +23,17 @@ interface Level {
   imports: [
     MatIcon,
     MatButton,
-    MatIconButton
+    MatIconButton,
+    RouterLink
   ],
   templateUrl: './main-map.component.html',
   styleUrl: './main-map.component.scss'
 })
 export class MainMapComponent implements OnInit {
   protected scenario: Scenario | null = null;
+  private selectedWords: Map<string, string[]> = new Map();
+  protected selectedLevel: Level | null = null;
+  protected sessionWords: string[] = [];
 
   private scenarios: Scenario[] = [
     {
@@ -44,36 +48,11 @@ export class MainMapComponent implements OnInit {
           words: ['Mamá', 'Papá', 'Hermano', 'Hermana', 'Abuela', 'Abuelo', 'Tío', 'Tía', 'Primo', 'Prima', 'Hijo', 'Hija', 'Nieto', 'Nieta', 'Sobrino']
         },
         {
-          id: '2-1-comer',
-          name: 'Nivel 2.1',
-          category: 'Comer',
-          words: ['Yo como manzana', 'Tú comes pan']
-        },
-        {
-          id: '2-1-dormir',
-          name: 'Nivel 2.1',
-          category: 'Dormir',
-          words: ['Yo voy a dormir', 'Tú quieres dormir']
-        },
-      ]
-    },
-    {
-      id: 2,
-      icon: 'school',
-      name: 'Escuela',
-      levels: [
-        {
-          id: '1-2-colores',
-          name: 'Nivel 1.2',
-          category: 'Colores',
-          words: ['Rojo', 'Azúl', 'Verde', 'Amarillo', 'Naranja', 'Morado', 'Negro', 'Blanco', 'Rosa', 'Café', 'Gris', 'Celeste', 'Dorado', 'Plateado', 'Beige']
-        },
-        {
-          id: '1-2-numeros',
-          name: 'Nivel 1.2',
-          category: 'Números',
-          words: ['Uno', 'Dos', 'Tres', 'Cuatro', 'Cinco', 'Seis', 'Siete', 'Ocho', 'Nueve', 'Diez', 'Once', 'Doce', 'Trece', 'Catorce', 'Quince']
-        },
+          id: '1-3-asustado',
+          name: 'Nivel 1.3',
+          category: 'Asustado',
+          words: ['Yo estoy asustado', 'Tú estás asustado']
+        }
       ]
     },
     {
@@ -82,11 +61,17 @@ export class MainMapComponent implements OnInit {
       name: 'Zoológico',
       levels: [
         {
-          id: '1-3-animales',
+          id: '1-3-triste',
           name: 'Nivel 1.3',
-          category: 'Animales',
-          words: ['Perro', 'Gato', 'Pez', 'Pájaro', 'Conejo', 'Ratón', 'Tortuga', 'Loro', 'Lagarto', 'Caballo', 'Toro', 'León', 'Elefante', 'Tigre', 'Mono']
+          category: 'Triste',
+          words: ['Yo estoy triste', 'Tú estás triste']
         },
+        {
+          id: '1-3-enojado',
+          name: 'Nivel 1.3',
+          category: 'Enojado',
+          words: ['Yo estoy enojado', 'Tú estás enojado']
+        }
       ]
     },
     {
@@ -95,11 +80,11 @@ export class MainMapComponent implements OnInit {
       name: 'Hospital',
       levels: [
         {
-          id: '1-3-cuerpo',
-          name: 'Nivel 1.3',
+          id: '1-2-cuerpo',
+          name: 'Nivel 1.2',
           category: 'Cuerpo Humano',
           words: ['Cabeza', 'Brazo', 'Pierna', 'Mano', 'Pie', 'Ojo', 'Nariz', 'Boca', 'Oreja', 'Dedo', 'Espalda', 'Cuello', 'Hombro', 'Rodilla', 'Codo']
-        },
+        }
       ]
     },
     {
@@ -108,11 +93,17 @@ export class MainMapComponent implements OnInit {
       name: 'Parque',
       levels: [
         {
-          id: '2-2-feliz',
-          name: 'Nivel 2.2',
+          id: '1-3-feliz',
+          name: 'Nivel 1.3',
           category: 'Feliz',
           words: ['Yo estoy feliz', 'Tú estás feliz']
         },
+        {
+          id: '1-3-cansado',
+          name: 'Nivel 1.3',
+          category: 'Cansado',
+          words: ['Yo estoy cansado', 'Tú estás cansado']
+        }
       ]
     }
   ];
@@ -126,17 +117,88 @@ export class MainMapComponent implements OnInit {
   }
 
   protected selectScenario(scenarioId: number | null): void {
-  if (scenarioId === null) {
+    if (scenarioId === null) {
       this.scenario = null;
+      this.selectedWords.clear();
       return;
     }
     this.scenario = this.scenarios.find(s => s.id === scenarioId) || null;
+    this.selectedWords.clear();
   }
 
-  protected playGame(levelId: string): void {
-    this.selectScenario(null);
+  protected showWordSelection(level: Level): void {
+    this.selectedLevel = level;
+    this.sessionWords = [];
+  }
 
-    console.log(`Navigating to level: ${levelId}`);
-    this.router.navigate(['/level', levelId]).then();
+  protected closeWordSelection(): void {
+    this.selectedLevel = null;
+    this.sessionWords = [];
+  }
+
+  protected toggleWordForSession(word: string): void {
+    const index = this.sessionWords.indexOf(word);
+    if (index > -1) {
+      this.sessionWords.splice(index, 1);
+    } else {
+      this.sessionWords.push(word);
+    }
+  }
+
+  protected isWordSelectedForSession(word: string): boolean {
+    return this.sessionWords.includes(word);
+  }
+
+  protected startGameWithSelectedWords(): void {
+    if (this.selectedLevel && this.sessionWords.length > 0) {
+      const levelId = this.selectedLevel.id;
+      localStorage.setItem('sessionWords', JSON.stringify(this.sessionWords));
+      this.closeWordSelection();
+      this.selectScenario(null);
+      this.router.navigate(['/level', levelId]).then();
+    }
+  }
+
+  protected toggleWord(levelId: string, word: string): void {
+    if (!this.selectedWords.has(levelId)) {
+      this.selectedWords.set(levelId, []);
+    }
+    
+    const words = this.selectedWords.get(levelId)!;
+    const index = words.indexOf(word);
+    
+    if (index > -1) {
+      words.splice(index, 1);
+    } else {
+      words.push(word);
+    }
+  }
+
+  protected isWordSelected(levelId: string, word: string): boolean {
+    return this.selectedWords.get(levelId)?.includes(word) || false;
+  }
+
+  protected hasSelectedWords(): boolean {
+    for (const words of this.selectedWords.values()) {
+      if (words.length > 0) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  protected startSession(): void {
+    // Store selected words in localStorage for the level component
+    const sessionData = Object.fromEntries(this.selectedWords);
+    localStorage.setItem('sessionWords', JSON.stringify(sessionData));
+    
+    // Find the first level with selected words
+    for (const [levelId, words] of this.selectedWords.entries()) {
+      if (words.length > 0) {
+        this.selectScenario(null);
+        this.router.navigate(['/level', levelId]).then();
+        break;
+      }
+    }
   }
 }

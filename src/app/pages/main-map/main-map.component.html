@@ -11,7 +11,7 @@
   <div class="header">
     <h2>Mapa de aventura</h2>
 
-    <button matButton="filled">Ver Progreso</button>
+    <button matButton="filled" routerLink="/progress">Ver Progreso</button>
   </div>
 
   @if (scenario) {
@@ -38,7 +38,7 @@
 
               <div class="level-actions">
                 <button matButton="filled"
-                        (click)="playGame(level.id)">
+                        (click)="showWordSelection(level)">
                   Jugar
                 </button>
               </div>
@@ -55,16 +55,38 @@
     </div>
   }
 
+  @if (selectedLevel) {
+    <div class="word-selection-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Seleccionar palabras para {{ selectedLevel.category }}</h3>
+          <button matIconButton (click)="closeWordSelection()">
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+
+        <div class="words-grid">
+          @for (word of selectedLevel.words; track word) {
+            <span class="word-item"
+                  [class.selected]="isWordSelectedForSession(word)"
+                  (click)="toggleWordForSession(word)">{{ word }}</span>
+          }
+        </div>
+
+        <div class="modal-footer">
+          <button matButton (click)="closeWordSelection()">Cancelar</button>
+          <button matButton="filled"
+                  [disabled]="sessionWords.length === 0"
+                  (click)="startGameWithSelectedWords()">Iniciar Juego</button>
+        </div>
+      </div>
+    </div>
+  }
+
   <div class="house selector"
        (click)="selectScenario(1)">
     <mat-icon>house</mat-icon>
     <span>Casa</span>
-  </div>
-
-  <div class="school selector"
-       (click)="selectScenario(2)">
-    <mat-icon>school</mat-icon>
-    <span>Escuela</span>
   </div>
 
   <div class="zoo selector"
